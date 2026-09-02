@@ -1,0 +1,15 @@
+info:
+  name: "produtos_post "
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3000/products
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
