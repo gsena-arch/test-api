@@ -229,6 +229,19 @@ app.put("/categories/:id", async (req, res) =>{
   }
 });
 
+app.delete("/categories/:id", async (req, res) => {
+  try {
+    const aux = await Category.del(req.params.id);
+    res.status(200).json(aux)
+  } catch (error) {
+    console.log("Erro ao remover categoria: ",error)
+
+    res.status(500).json({
+      message:"Erro ao remover categoria."
+    })
+  }
+});
+
 app.post("/products", async (req, res) =>{
   try {
     const product = await Products.create(req.body);
@@ -265,6 +278,19 @@ app.get("/products/:id", async (req, res) => {
 
     res.status(500).json({
       message:"Erro ao buscar produto."
+    })
+  }
+});
+
+app.delete("/products/:id", async (req, res) => {
+  try {
+    const product = await Products.del(req.params.id);
+    res.status(200).json(product)
+  } catch (error) {
+    console.log("Erro ao remover produto: ",error)
+
+    res.status(500).json({
+      message:"Erro ao remover produto."
     })
   }
 });
