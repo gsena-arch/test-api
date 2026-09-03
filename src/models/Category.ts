@@ -1,13 +1,13 @@
 import supabase from "../config/supebase.js";
 import { randomUUID } from "node:crypto";
-    
-async function findAll() {
-    const {data, error} = await supabase.from("categories").select("*");
 
-    if(error){
-        throw(error);
-    }
-    return data;
+async function findAll() {
+  const { data, error } = await supabase.from("categories").select("*");
+
+  if (error) {
+    throw (error);
+  }
+  return data;
 };
 
 async function create(category: {
@@ -32,8 +32,42 @@ async function create(category: {
   return data;
 }
 
+async function findById(id: string) {
+  const { data, error } = await supabase.from("categories")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    throw (error);
+  }
+  return data;
+};
+
+async function update(id: string, category: {
+  nome: string;
+  descricao: string;
+  icone: string;
+}
+) {
+  const { data, error } = await supabase.from("categories")
+    .update({
+      ...category,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .select()
+    .single();
+
+  if (error) {
+    throw error;
+  }
+  return data;
+}
 
 export default {
-    findAll,
-    create,
+  findAll,
+  create,
+  findById,
+  update
 };
