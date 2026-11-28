@@ -21,7 +21,6 @@
     "test:coverage": "vitest run --coverage",
     "dev": "node --watch --env-file=.env --import=tsx/esm src/server.ts",
     "build": "tsc -p tsconfig.build.json",
-    "db:create": "node scripts/create-database.mjs",
     "start": "node dist/server.js"
   },
   "devDependencies": {
